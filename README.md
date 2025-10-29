@@ -68,4 +68,39 @@ Update title and description:
 ```shell
 curl --header "Content-Type: application/json" --request PUT --data '{"id":4,"name":"New coffee","description":"Great croissants","type":"CAFE","campus":"ALTSTADT","street":"Hauptstraße","houseNumber":"95","postalCode":69117,"city":"Heidelberg"}' http://localhost:8080/api/pos/4 # set correct POS id here and in the body
 ```
+
+## Lösung zu Aufgabe c)
+Alle Infos zur Datensammlung in abgegebener pdf Datei
+#### Erstellen des JSONs
+````json
+{
+  "name":"Bäckerei Kohlmann GmBH",
+  "description":"Next to the central mensa",
+  "type":"BAKERY",
+  "campus":"INF",
+  "street":"Im Neuenheimer Feld",
+  "houseNumber":"370",
+  "postalCode":69120,
+  "city":"Heidelberg"
+}
+````
+
+#### Post Request an POS endpoint der Rest-Api
+````shell
+curl --header "Content-Type: application/json" --request POST --data '{"name":"Bäckerei Kohlmann GmBH","description":"Next to the central mensa","type":"BAKERY","campus":"INF","street":"Im Neuenheimer Feld","houseNumber":"370","postalCode":69120,"city":"Heidelberg"}' http://localhost:8080/api/pos
+````
+(dieser Ansatz hat einen 500 internal server error (HttpMessageNotReadableException) erzeugt) <br>
+Deswegen hier ein funktionierender curl request:
+````shell
+curl --location --request POST 'http://localhost:8080/api/pos' --header 'Content-Type: application/json' --data-raw '{"name":"Bäckerrei Kohlmann GmBH","description":"Next to the central mensa","type":"BAKERY","campus":"INF","street":"Im Neuenheimer Feld","houseNumber":"370","postalCode":69120,"city":"Heidelberg"}'
+````
+
+
+
+#### Überprüfen, ob Eintrag erfolgreich gespeichert wurde 
+````shell
+curl http://localhost:8080/api/pos/5
+````
+Vorher gab es 4 Einträge. Nach dem Einfügen muss es einen 5. mit den Infos über die Bäckerei Kohlmann geben.
+
 # Assignment03
